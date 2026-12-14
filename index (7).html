@@ -1,0 +1,2035 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="theme-color" content="#004C7A" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Gestão à Vista" />
+  <title>Checklist de Ronda — Quadro de Gestão à Vista (HESAP)</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-2.64 -3.64 105.28 105.28' fill='none'%3E%3Cpath d='M31 44 L14 21 L26 29 L21 11 L32 24 L34 6 L40 21 L42 10 L46 21 L51 4 L54 20 L60 10 L60 22 L69 9 L66 23 L77 17 L71 27 L84 23 L75 33 L88 33 L77 41 L85 43 L76 48 L84 53 L75 56 L80 62 L71 62 L75 69 L66 66 L68 72 L61 66 C67 56 69 43 60 36 C53 31 45 33 39 46 L36 39 Z' fill='%23D97706'/%3E%3Cpath d='M34 40 L21 21 L33 34 L28 18 L38 32 L38 14 L44 31 L49 12 L50 30 L57 16 L56 31 L65 16 L61 33 L72 23 L65 36 L78 29 L68 40 L80 37 L69 45 L78 48 L68 51 L76 56 L67 57 L72 64 L64 60 C66 51 65 41 58 36 C51 31 44 34 39 43 L36 37 Z' fill='%23FACC15'/%3E%3Cpath d='M31 44 L36 39 L39 46 C46 33 56 32 63 39 C69 46 69 58 63 67 L58 71 L57 81 C54 88 48 92 42 92 C37 92 35 88 35 82 L34 72 C29 69 28 63 31 59 L29 55 C29 50 30 46 31 44 Z' fill='%23F8FAFC' stroke='%23090D16' stroke-width='3.2' stroke-linejoin='round'/%3E%3Cpath d='M52 69 C54.5 69 56.5 71 55.8 75 C55.2 78.5 53.5 81 51.2 81.5 C50.5 79 51 75 50.2 73 C50.8 71 51 69.5 52 69 Z' fill='%23090D16'/%3E%3Cpath d='M45 63 Q51 64 56 60' stroke='%23090D16' stroke-width='1.6' stroke-linecap='round' fill='none'/%3E%3Cpath d='M32.5 52.5 L36.8 56.5 M43.5 52 L39 56.5' stroke='%23090D16' stroke-width='2' stroke-linecap='round' fill='none'/%3E%3Cpath d='M29.5 54.5 C32 55.5 35 57.5 36 59.5 C34.5 61.5 31.5 61.5 30 59.5 C29.2 58 29 56 29.5 54.5 Z' fill='%23090D16'/%3E%3Cpath d='M39.5 59 C43 56.5 48 53.5 52 53.5 C54 55.5 53 60.5 49.5 62 C45.5 63.5 41 62 39.5 59 Z' fill='%23090D16'/%3E%3Cpath d='M37.5 62.5 C39 65 40.5 67.5 40 69.5 C39 70 38.2 68.5 37.5 68.5 C36.8 68.5 36 70 35 69.5 C34.5 67.5 36 65 37.5 62.5 Z' fill='%23090D16'/%3E%3Cpath d='M34.5 73.5 Q42 75.5 50.5 72.5 M34.8 77.5 Q42 79.5 50.5 76.5 M35.2 81.5 Q42 83.5 50 80.5' stroke='%23090D16' stroke-width='1.9' stroke-linecap='round' fill='none'/%3E%3Cpath d='M37.5 74 L37.8 82 M40.5 74.5 L40.8 82.5 M43.8 74.5 L44 82.5 M47 73.8 L47.2 81.8' stroke='%23090D16' stroke-width='1.7' stroke-linecap='round' fill='none'/%3E%3Cpath d='M38.5 87 Q42.5 88.5 46.5 87' stroke='%23090D16' stroke-width='1.8' stroke-linecap='round' fill='none'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --navy-header: #004C7A;
+      --floor-bg: #D9E8F5;
+      --border-grid: #7F97AD;
+      --col-est: #333333;
+      --col-azul: #1A2B7A;
+      --col-verde: #0E5A36;
+      --col-laranja: #B84315;
+      --col-azul-claro: #007AC2;
+      --bg-app: #F1F5F9;
+      --text-main: #0F172A;
+      --ok-bg: #DCFCE7;
+      --ok-border: #16A34A;
+      --ok-text: #15803D;
+      --miss-bg: #FEE2E2;
+      --miss-border: #DC2626;
+      --miss-text: #B91C1C;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+      background: var(--bg-app);
+      color: var(--text-main);
+      padding: 16px;
+      font-size: 13px;
+    }
+
+    /* BARRA DE FERRAMENTAS (NÃO IMPRIME) */
+    .no-print-toolbar {
+      max-width: 1500px;
+      margin: 0 auto 14px auto;
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-radius: 10px;
+      padding: 14px 18px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+    }
+
+    .toolbar-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #E2E8F0;
+    }
+
+    .toolbar-title-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-logo-badge {
+      width: 48px;
+      height: 48px;
+      background: transparent;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      flex-shrink: 0;
+    }
+
+    .brand-logo-badge svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .toolbar-title-group h2 {
+      font-size: 16px;
+      color: var(--navy-header);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge-competencia {
+      background: #E0F2FE;
+      color: #0369A1;
+      font-size: 12px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn {
+      border: 1px solid #CBD5E1;
+      background: #FFFFFF;
+      color: #1E293B;
+      padding: 7px 12px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover {
+      background: #F8FAFC;
+      border-color: #94A3B8;
+    }
+
+    .btn-primary {
+      background: #004C7A;
+      color: #FFFFFF;
+      border-color: #004C7A;
+    }
+
+    .btn-primary:hover {
+      background: #00395C;
+    }
+
+    .btn-success {
+      background: #15803D;
+      color: #FFFFFF;
+      border-color: #15803D;
+    }
+
+    .btn-success:hover {
+      background: #166534;
+    }
+
+    .btn-share {
+      background: #0D9488;
+      color: #FFFFFF;
+      border-color: #0D9488;
+    }
+
+    .btn-share:hover {
+      background: #0F766E;
+    }
+
+    .btn-warning {
+      background: #C2410C;
+      color: #FFFFFF;
+      border-color: #C2410C;
+    }
+
+    .btn-warning:hover {
+      background: #9A3412;
+    }
+
+    .btn-danger-outline {
+      color: #B91C1C;
+      border-color: #FECACA;
+      background: #FEF2F2;
+    }
+
+    .btn-danger-outline:hover {
+      background: #FEE2E2;
+    }
+
+    /* KPIS E FILTROS */
+    .toolbar-middle {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-top: 12px;
+    }
+
+    .kpi-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .kpi-card {
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 6px;
+      padding: 6px 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .kpi-label {
+      font-size: 11.5px;
+      color: #475569;
+    }
+
+    .kpi-val {
+      font-size: 14px;
+      font-weight: 700;
+      color: #0F172A;
+    }
+
+    .kpi-val.ok { color: #15803D; }
+    .kpi-val.miss { color: #B91C1C; }
+
+    .filter-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .filter-strip select,
+    .filter-strip input {
+      padding: 6px 10px;
+      border: 1px solid #CBD5E1;
+      border-radius: 6px;
+      font-size: 12px;
+      background: #FFFFFF;
+    }
+
+    /* FOLHA DE AUDITORIA (TELA + IMPRESSÃO) */
+    .audit-sheet {
+      max-width: 1500px;
+      margin: 0 auto;
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-radius: 8px;
+      padding: 18px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+    }
+
+    .sheet-header h1 {
+      color: #004C7A;
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+      margin-bottom: 6px;
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #0F172A;
+    }
+
+    .meta-field {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .meta-field input {
+      border: none;
+      border-bottom: 1.5px solid #0F172A;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 2px 6px;
+      color: #0F172A;
+      background: transparent;
+      outline: none;
+    }
+
+    .meta-field input[type="month"],
+    .meta-field input[type="date"] {
+      border: 1px solid #CBD5E1;
+      border-radius: 4px;
+      padding: 2px 6px;
+      background: #F8FAFC;
+    }
+
+    .criteria-box {
+      font-size: 10.5px;
+      line-height: 1.38;
+      color: #334155;
+      margin-bottom: 10px;
+      text-align: justify;
+    }
+
+    .criteria-box strong {
+      color: #0F172A;
+    }
+
+    /* TABELA PRINCIPAL (DESKTOP) */
+    .table-wrapper {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table.checklist-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+      border: 1px solid var(--border-grid);
+    }
+
+    table.checklist-table th,
+    table.checklist-table td {
+      border: 1px solid var(--border-grid);
+      vertical-align: middle;
+    }
+
+    table.checklist-table thead th {
+      color: #FFFFFF;
+      font-size: 10.5px;
+      font-weight: 700;
+      text-align: center;
+      padding: 6px 3px;
+      line-height: 1.2;
+    }
+
+    col.col-setor { width: 17%; }
+    col.col-ramal { width: 8.5%; }
+    col.col-item  { width: 6.1%; }
+    col.col-obs   { width: 13.5%; }
+
+    th.th-navy        { background-color: var(--navy-header); text-align: left !important; padding-left: 8px !important; }
+    th.th-ramal       { background-color: var(--navy-header); }
+    th.th-est         { background-color: var(--col-est); }
+    th.th-azul        { background-color: var(--col-azul); }
+    th.th-verde       { background-color: var(--col-verde); }
+    th.th-laranja     { background-color: var(--col-laranja); }
+    th.th-azul-claro  { background-color: var(--col-azul-claro); }
+    th.th-obs         { background-color: var(--navy-header); text-align: left !important; padding-left: 8px !important; }
+
+    tr.floor-row td {
+      background-color: var(--floor-bg);
+      color: var(--navy-header);
+      font-weight: 800;
+      font-size: 11px;
+      padding: 4px 8px;
+      letter-spacing: 0.3px;
+    }
+
+    tr.sector-row:nth-child(even) {
+      background-color: #FAFCFF;
+    }
+
+    td.td-setor {
+      padding: 4px 7px;
+      font-weight: 700;
+      font-size: 11.5px;
+      color: #0F172A;
+    }
+
+    .sector-cell-flex {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .btn-quick-ok {
+      border: 1px solid #BBF7D0;
+      background: #F0FDF4;
+      color: #15803D;
+      font-size: 9.5px;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 4px;
+      cursor: pointer;
+      white-space: nowrap;
+      opacity: 0.75;
+    }
+
+    .btn-quick-ok:hover {
+      opacity: 1;
+      background: #DCFCE7;
+    }
+
+    td.td-ramal {
+      padding: 4px 4px;
+      text-align: center;
+      font-size: 10.5px;
+      color: #334155;
+      line-height: 1.25;
+    }
+
+    td.td-check {
+      padding: 3px 2px;
+      text-align: center;
+      transition: background-color 0.12s ease;
+    }
+
+    td.td-check.state-ok {
+      background-color: var(--ok-bg);
+    }
+
+    td.td-check.state-miss {
+      background-color: var(--miss-bg);
+    }
+
+    /* Rótulo oculto no desktop e visível no modo cartão mobile */
+    .mobile-item-label {
+      display: none;
+    }
+
+    .check-control-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+    }
+
+    .screen-toggle-group {
+      display: inline-flex;
+      gap: 3px;
+      align-items: center;
+    }
+
+    .state-btn {
+      width: 22px;
+      height: 19px;
+      border: 1px solid #94A3B8;
+      background: #FFFFFF;
+      border-radius: 3px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #64748B;
+      line-height: 1;
+      padding: 0;
+    }
+
+    .state-btn.btn-ok:hover {
+      border-color: var(--ok-border);
+      color: var(--ok-text);
+    }
+
+    .state-btn.btn-miss:hover {
+      border-color: var(--miss-border);
+      color: var(--miss-text);
+    }
+
+    .state-btn.btn-ok.active {
+      background: #16A34A;
+      border-color: #15803D;
+      color: #FFFFFF;
+    }
+
+    .state-btn.btn-miss.active {
+      background: #DC2626;
+      border-color: #B91C1C;
+      color: #FFFFFF;
+    }
+
+    .print-square {
+      display: none;
+    }
+
+    .micro-note-input {
+      width: 94%;
+      height: 16px;
+      border: 1px solid #CBD5E1;
+      border-radius: 2px;
+      background: rgba(255, 255, 255, 0.85);
+      font-size: 9.5px;
+      text-align: center;
+      color: #0F172A;
+      padding: 0 2px;
+      outline: none;
+    }
+
+    .micro-note-input:focus {
+      border-color: #004C7A;
+      background: #FFFFFF;
+    }
+
+    .micro-note-input::placeholder {
+      color: #CBD5E1;
+      font-size: 8.5px;
+    }
+
+    td.td-obs {
+      padding: 3px 4px;
+    }
+
+    .obs-input {
+      width: 100%;
+      border: 1px solid transparent;
+      background: transparent;
+      font-size: 10.5px;
+      color: #0F172A;
+      padding: 3px 4px;
+      border-radius: 3px;
+      outline: none;
+    }
+
+    .obs-input:hover,
+    .obs-input:focus {
+      border-color: #94A3B8;
+      background: #FFFFFF;
+    }
+
+    /* =================================================================
+       LAYOUT RESPONSIVO MOBILE / TABLET (TRANSFORMA LINHAS EM CARTÕES)
+       ================================================================= */
+    @media screen and (max-width: 900px) {
+      body {
+        padding: 8px;
+      }
+
+      .no-print-toolbar {
+        padding: 12px;
+        margin-bottom: 10px;
+      }
+
+      .toolbar-actions {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        width: 100%;
+        gap: 6px;
+      }
+
+      .toolbar-actions .btn {
+        padding: 9px 8px;
+        font-size: 12px;
+      }
+
+      .kpi-strip {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        width: 100%;
+        gap: 6px;
+      }
+
+      .kpi-card {
+        justify-content: space-between;
+        padding: 6px 10px;
+      }
+
+      .filter-strip {
+        width: 100%;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 6px;
+      }
+
+      .filter-strip input {
+        grid-column: 1 / -1;
+        padding: 8px 10px;
+        font-size: 13px;
+      }
+
+      .filter-strip select {
+        padding: 8px 8px;
+        font-size: 12.5px;
+      }
+
+      .audit-sheet {
+        padding: 10px;
+        background: transparent;
+        border: none;
+        box-shadow: none;
+      }
+
+      .sheet-header {
+        background: #FFFFFF;
+        padding: 12px;
+        border-radius: 10px;
+        border: 1px solid #CBD5E1;
+        margin-bottom: 10px;
+      }
+
+      .sheet-header h1 {
+        font-size: 15px;
+      }
+
+      .meta-row {
+        gap: 10px;
+      }
+
+      .meta-field {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .meta-field input {
+        flex: 1;
+        max-width: 65%;
+        font-size: 13px;
+      }
+
+      .criteria-box {
+        font-size: 10px;
+      }
+
+      /* Converte a tabela em cartões empilhados sem duplicar o DOM */
+      table.checklist-table,
+      table.checklist-table tbody {
+        display: block;
+        width: 100%;
+        border: none;
+      }
+
+      table.checklist-table thead,
+      table.checklist-table colgroup {
+        display: none;
+      }
+
+      tr.floor-row {
+        display: block;
+        width: 100%;
+        margin: 14px 0 8px 0;
+      }
+
+      tr.floor-row td {
+        display: block;
+        width: 100%;
+        border-radius: 8px;
+        font-size: 13px;
+        padding: 8px 12px;
+        border: 1px solid #93C5FD;
+      }
+
+      tr.sector-row {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+        background: #FFFFFF !important;
+        border: 1px solid #CBD5E1;
+        border-radius: 10px;
+        padding: 12px;
+        margin-bottom: 12px;
+        box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+      }
+
+      tr.sector-row td {
+        display: block;
+        border: none;
+      }
+
+      td.td-setor {
+        grid-column: 1 / -1;
+        padding: 0;
+        font-size: 14.5px;
+      }
+
+      .btn-quick-ok {
+        font-size: 11.5px;
+        padding: 5px 10px;
+        opacity: 1;
+      }
+
+      td.td-ramal {
+        grid-column: 1 / -1;
+        text-align: left;
+        padding: 0 0 8px 0;
+        font-size: 12px;
+        color: #475569;
+        border-bottom: 1px solid #E2E8F0 !important;
+      }
+
+      td.td-ramal::before {
+        content: "Ramal: ";
+        font-weight: 700;
+        color: #0F172A;
+      }
+
+      td.td-check {
+        border: 1px solid #CBD5E1 !important;
+        border-radius: 8px;
+        padding: 7px 6px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      .mobile-item-label {
+        display: block;
+        font-size: 10.5px;
+        font-weight: 700;
+        color: #FFFFFF;
+        padding: 4px 5px;
+        border-radius: 5px;
+        margin-bottom: 6px;
+        line-height: 1.2;
+        text-align: center;
+      }
+
+      .bg-pill-est { background-color: var(--col-est); }
+      .bg-pill-azul { background-color: var(--col-azul); }
+      .bg-pill-verde { background-color: var(--col-verde); }
+      .bg-pill-laranja { background-color: var(--col-laranja); }
+      .bg-pill-azul-claro { background-color: var(--col-azul-claro); }
+
+      .screen-toggle-group {
+        width: 100%;
+        justify-content: center;
+        gap: 8px;
+        margin-bottom: 4px;
+      }
+
+      .state-btn {
+        width: 42px;
+        height: 32px;
+        font-size: 15px;
+        border-radius: 6px;
+      }
+
+      .micro-note-input {
+        width: 100%;
+        height: 26px;
+        font-size: 12px;
+        border-radius: 5px;
+      }
+
+      .micro-note-input::placeholder {
+        font-size: 11px;
+        color: #94A3B8;
+      }
+
+      td.td-obs {
+        grid-column: 1 / -1;
+        padding: 4px 0 0 0;
+      }
+
+      .obs-input {
+        border: 1px solid #CBD5E1;
+        background: #F8FAFC;
+        padding: 8px 10px;
+        font-size: 13px;
+        border-radius: 6px;
+      }
+    }
+
+    /* MODAIS (RELATÓRIO GESTORES E HISTÓRICO) */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      z-index: 999;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #FFFFFF;
+      width: 100%;
+      max-width: 960px;
+      max-height: 88vh;
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+      overflow: hidden;
+    }
+
+    .modal-header {
+      background: #004C7A;
+      color: #FFFFFF;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-header h3 {
+      font-size: 15px;
+    }
+
+    .modal-close {
+      background: transparent;
+      border: none;
+      color: #FFFFFF;
+      font-size: 22px;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    .modal-body {
+      padding: 14px 16px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .modal-footer {
+      padding: 12px 16px;
+      background: #F8FAFC;
+      border-top: 1px solid #E2E8F0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .manager-card {
+      border: 1px solid #CBD5E1;
+      border-left: 4px solid #DC2626;
+      border-radius: 6px;
+      padding: 12px;
+      background: #FFFFFF;
+    }
+
+    .manager-card-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      gap: 8px;
+    }
+
+    .manager-card-title {
+      font-weight: 700;
+      font-size: 13.5px;
+      color: #0F172A;
+    }
+
+    .manager-msg-preview {
+      width: 100%;
+      min-height: 105px;
+      font-family: "Segoe UI", Arial, sans-serif;
+      font-size: 12px;
+      line-height: 1.45;
+      padding: 8px 10px;
+      border: 1px solid #E2E8F0;
+      border-radius: 5px;
+      background: #F8FAFC;
+      color: #1E293B;
+      resize: vertical;
+    }
+
+    .history-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+
+    .history-table th,
+    .history-table td {
+      border: 1px solid #CBD5E1;
+      padding: 8px 10px;
+      text-align: left;
+    }
+
+    .history-table th {
+      background: #F1F5F9;
+      color: #0F172A;
+    }
+
+    /* TOAST DE FEEDBACK */
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      left: 18px;
+      max-width: 420px;
+      margin: 0 auto;
+      text-align: center;
+      background: #0F172A;
+      color: #FFFFFF;
+      padding: 11px 16px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 2000;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* =================================================================
+       ESTILOS DE IMPRESSÃO (A4 PAISAGEM)
+       ================================================================= */
+    @media print {
+      @page {
+        size: A4 landscape;
+        margin: 6mm;
+      }
+
+      body {
+        background: #FFFFFF !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      .no-print-toolbar,
+      .no-print,
+      .btn-quick-ok,
+      .screen-toggle-group,
+      .mobile-item-label,
+      .modal-backdrop,
+      .toast {
+        display: none !important;
+      }
+
+      .audit-sheet {
+        max-width: 100% !important;
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+
+      .sheet-header h1 {
+        font-size: 14px !important;
+        margin-bottom: 3px !important;
+      }
+
+      .meta-row {
+        font-size: 10.5px !important;
+        margin-bottom: 4px !important;
+        gap: 14px !important;
+      }
+
+      .meta-field input {
+        font-size: 10.5px !important;
+        border: none !important;
+        border-bottom: 1px solid #000000 !important;
+        background: transparent !important;
+        padding: 0 3px !important;
+      }
+
+      .criteria-box {
+        font-size: 8px !important;
+        line-height: 1.25 !important;
+        margin-bottom: 5px !important;
+      }
+
+      table.checklist-table {
+        width: 100% !important;
+      }
+
+      table.checklist-table thead {
+        display: table-header-group;
+      }
+
+      table.checklist-table thead th {
+        font-size: 8.2px !important;
+        padding: 3px 2px !important;
+        line-height: 1.15 !important;
+      }
+
+      tr.floor-row {
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+
+      tr.floor-row td {
+        font-size: 8.5px !important;
+        padding: 2px 5px !important;
+      }
+
+      tr.sector-row {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      td.td-setor {
+        font-size: 8.8px !important;
+        padding: 2px 4px !important;
+      }
+
+      td.td-ramal {
+        font-size: 8px !important;
+        padding: 2px 2px !important;
+        line-height: 1.15 !important;
+      }
+
+      td.td-check {
+        padding: 2px 1px !important;
+      }
+
+      .print-square {
+        display: inline-flex !important;
+        align-items: center;
+        justify-content: center;
+        width: 12px;
+        height: 12px;
+        border: 1px solid #334155;
+        background: #FFFFFF;
+        font-size: 9px;
+        font-weight: 800;
+        line-height: 1;
+      }
+
+      .print-square.sq-ok {
+        border-color: #15803D;
+        color: #15803D;
+      }
+
+      .print-square.sq-miss {
+        border-color: #B91C1C;
+        color: #B91C1C;
+      }
+
+      .micro-note-input {
+        width: 92% !important;
+        height: 12px !important;
+        border: 1px solid #94A3B8 !important;
+        background: #FFFFFF !important;
+        font-size: 7.5px !important;
+        padding: 0 1px !important;
+      }
+
+      .micro-note-input::placeholder {
+        color: transparent !important;
+      }
+
+      td.td-obs {
+        padding: 1px 3px !important;
+      }
+
+      .obs-input {
+        font-size: 8px !important;
+        padding: 1px 2px !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- BARRA DE CONTROLE DO SISTEMA (OCULTA NA IMPRESSÃO) -->
+  <div class="no-print-toolbar">
+    <div class="toolbar-top">
+      <div class="toolbar-title-group">
+        <div class="brand-logo-badge" title="Logo">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="-2.64 -3.64 105.28 105.28" fill="none" width="512" height="512">
+            <defs>
+              <filter id="neon-glow-export" x="-25%" y="-25%" width="150%" height="150%">
+                <feDropShadow dx="0" dy="0" stdDeviation="2.70" flood-color="#FACC15" flood-opacity="0.75" />
+              </filter>
+            </defs>
+            <g filter="url(#neon-glow-export)">
+              <path id="path-mohawk-outer" d="M31 44 L14 21 L26 29 L21 11 L32 24 L34 6 L40 21 L42 10 L46 21 L51 4 L54 20 L60 10 L60 22 L69 9 L66 23 L77 17 L71 27 L84 23 L75 33 L88 33 L77 41 L85 43 L76 48 L84 53 L75 56 L80 62 L71 62 L75 69 L66 66 L68 72 L61 66 C67 56 69 43 60 36 C53 31 45 33 39 46 L36 39 Z" fill="#D97706" />
+              <path id="path-mohawk-inner" d="M34 40 L21 21 L33 34 L28 18 L38 32 L38 14 L44 31 L49 12 L50 30 L57 16 L56 31 L65 16 L61 33 L72 23 L65 36 L78 29 L68 40 L80 37 L69 45 L78 48 L68 51 L76 56 L67 57 L72 64 L64 60 C66 51 65 41 58 36 C51 31 44 34 39 43 L36 37 Z" fill="#FACC15" />
+              <path id="path-skull-base" d="M31 44 L36 39 L39 46 C46 33 56 32 63 39 C69 46 69 58 63 67 L58 71 L57 81 C54 88 48 92 42 92 C37 92 35 88 35 82 L34 72 C29 69 28 63 31 59 L29 55 C29 50 30 46 31 44 Z" fill="#F8FAFC" stroke="#090D16" stroke-width="3.2" stroke-linejoin="round" />
+              <path id="path-cheek-fill" d="M52 69 C54.5 69 56.5 71 55.8 75 C55.2 78.5 53.5 81 51.2 81.5 C50.5 79 51 75 50.2 73 C50.8 71 51 69.5 52 69 Z" fill="#090D16" />
+              <path id="path-cheek-line" d="M45 63 Q51 64 56 60" stroke="#090D16" stroke-width="1.6" stroke-linecap="round" fill="none" />
+              <path id="path-brows" d="M32.5 52.5 L36.8 56.5 M43.5 52 L39 56.5" stroke="#090D16" stroke-width="2" stroke-linecap="round" fill="none" />
+              <path id="path-eye-left" d="M29.5 54.5 C32 55.5 35 57.5 36 59.5 C34.5 61.5 31.5 61.5 30 59.5 C29.2 58 29 56 29.5 54.5 Z" fill="#090D16" />
+              <path id="path-eye-right" d="M39.5 59 C43 56.5 48 53.5 52 53.5 C54 55.5 53 60.5 49.5 62 C45.5 63.5 41 62 39.5 59 Z" fill="#090D16" />
+              <path id="path-nose" d="M37.5 62.5 C39 65 40.5 67.5 40 69.5 C39 70 38.2 68.5 37.5 68.5 C36.8 68.5 36 70 35 69.5 C34.5 67.5 36 65 37.5 62.5 Z" fill="#090D16" />
+              <path id="path-mouth-lines" d="M34.5 73.5 Q42 75.5 50.5 72.5 M34.8 77.5 Q42 79.5 50.5 76.5 M35.2 81.5 Q42 83.5 50 80.5" stroke="#090D16" stroke-width="1.9" stroke-linecap="round" fill="none" />
+              <path id="path-teeth-lines" d="M37.5 74 L37.8 82 M40.5 74.5 L40.8 82.5 M43.8 74.5 L44 82.5 M47 73.8 L47.2 81.8" stroke="#090D16" stroke-width="1.7" stroke-linecap="round" fill="none" />
+              <path id="path-chin" d="M38.5 87 Q42.5 88.5 46.5 87" stroke="#090D16" stroke-width="1.8" stroke-linecap="round" fill="none" />
+            </g>
+          </svg>
+        </div>
+
+        <h2>
+          Auditoria — Quadro de Gestão à Vista (HESAP)
+          <span class="badge-competencia" id="badgeCompetencia">Competência: 2026-12</span>
+        </h2>
+      </div>
+
+      <div class="toolbar-actions">
+        <button class="btn btn-primary" id="btnInstalarApp" style="display:none;" onclick="instalarPWA()" title="Instalar como aplicativo na tela inicial">
+          📲 Instalar App
+        </button>
+        <button class="btn btn-share" onclick="compartilharBackupMobile()" title="Compartilhar arquivo .json via WhatsApp, E-mail ou Drive">
+          📲 Compartilhar JSON
+        </button>
+        <button class="btn" onclick="exportarBackupJSON()" title="Baixar backup completo em JSON">
+          ⬇️ Baixar JSON
+        </button>
+        <button class="btn" onclick="document.getElementById('inputImportJson').click()" title="Restaurar arquivo JSON">
+          ⬆️ Importar JSON
+        </button>
+        <input type="file" id="inputImportJson" accept=".json,application/json" style="display:none" onchange="importarBackupJSON(event)" />
+        <button class="btn btn-warning" onclick="abrirModalGestores()" title="Gerar mensagens com itens faltantes por setor">
+          📩 Pendências Gestores (<span id="countPendenciasBtn">0</span>)
+        </button>
+        <button class="btn btn-success" onclick="salvarManualmente()" title="Salvar dados do mês selecionado">
+          💾 Salvar Mês
+        </button>
+        <button class="btn" onclick="abrirModalHistorico()" title="Consultar meses anteriores salvos">
+          📅 Histórico Mensal
+        </button>
+        <button class="btn btn-primary" onclick="imprimirChecklist()" title="Imprimir tabela em A4 Paisagem">
+          🖨️ Imprimir
+        </button>
+        <button class="btn btn-danger-outline" onclick="limparPlanilhaAtual()" title="Limpar marcações da tela">
+          🧹 Limpar Tela
+        </button>
+      </div>
+    </div>
+
+    <div class="toolbar-middle">
+      <div class="kpi-strip">
+        <div class="kpi-card">
+          <span class="kpi-label">Setores Auditados:</span>
+          <span class="kpi-val" id="kpiSetores">0 / 35</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Itens Conformes (✓):</span>
+          <span class="kpi-val ok" id="kpiOk">0</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Itens Faltantes (✕):</span>
+          <span class="kpi-val miss" id="kpiMiss">0</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Conformidade Geral:</span>
+          <span class="kpi-val" id="kpiTaxa">0%</span>
+        </div>
+      </div>
+
+      <div class="filter-strip">
+        <select id="filtroAndar" onchange="aplicarFiltros()">
+          <option value="TODOS">Todos os Pavimentos</option>
+        </select>
+        <select id="filtroStatus" onchange="aplicarFiltros()">
+          <option value="TODOS">Todos os Setores</option>
+          <option value="PENDENTES">Com Pendências (✕)</option>
+          <option value="CONFORMES">100% Conformes (✓)</option>
+          <option value="NAO_AUDITADOS">Não Auditados</option>
+        </select>
+        <input type="text" id="filtroBusca" placeholder="Buscar setor ou ramal..." oninput="aplicarFiltros()" />
+      </div>
+    </div>
+  </div>
+
+  <!-- FOLHA PRINCIPAL DE AUDITORIA -->
+  <div class="audit-sheet">
+    <div class="sheet-header">
+      <h1>CHECKLIST DE RONDA — QUADRO DE GESTÃO À VISTA (HESAP)</h1>
+      <div class="meta-row">
+        <div class="meta-field no-print">
+          <label for="inputCompetencia">Competência:</label>
+          <input type="month" id="inputCompetencia" onchange="trocarCompetencia()" />
+        </div>
+        <div class="meta-field">
+          <label for="inputDataRonda">Data da Ronda:</label>
+          <input type="text" id="inputDataRonda" placeholder="____/____/2026" style="width: 115px; text-align: center;" oninput="salvarCabecalho()" />
+        </div>
+        <div class="meta-field">
+          <label for="inputResponsavel">Responsável pela Verificação:</label>
+          <input type="text" id="inputResponsavel" placeholder="___________________________________" style="width: 260px;" oninput="salvarCabecalho()" />
+        </div>
+      </div>
+      <div class="criteria-box">
+        <strong>Critérios (Ordem 3x3):</strong> Est./Legenda: Grade 3x3 (9 folhas A4 paisagem coloridas), placas 1 a 9 nas cores dos pilares e Legenda fixada no canto inferior direito/abaixo. | F1: BSC contornado em laranja e entregas preenchidas (semestral). | F2 e F3: ANS Recebemos/Entregamos acordados (anual). | F4: PDCA atualizado (mensal; obrigatório se indicador ficar 2 meses seguidos no vermelho). | F5: Protocolos com Código Interact, título e versão. | F6: Indicadores OneDrive sem preenchimento manual (troca mensal após dia 20). | F7: APR com P, I, Nível (PxI), controle e ação. | F8: Gestão de Riscos OneDrive com QR Code visível (troca mensal após dia 20). | F9: ROPs compatível com perfil (Adm. ou Assistencial).
+      </div>
+    </div>
+
+    <div class="table-wrapper">
+      <table class="checklist-table" id="tabelaChecklist">
+        <colgroup>
+          <col class="col-setor" />
+          <col class="col-ramal" />
+          <col class="col-item" />
+          <col class="col-item" />
+          <col class="col-item" />
+          <col class="col-item" />
+          <col class="col-item" />
+          <col class="col-item" />
+          <col class="col-item" />
+          <col class="col-item" />
+          <col class="col-item" />
+          <col class="col-item" />
+          <col class="col-obs" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th class="th-navy">Setor / Unidade</th>
+            <th class="th-ramal">Ramal</th>
+            <th class="th-est">Est. /<br>Legenda</th>
+            <th class="th-azul">1 -<br>Planejamento<br>Estratégico</th>
+            <th class="th-verde">2 - ANS –<br>O que<br>recebemos</th>
+            <th class="th-verde">3 - ANS –<br>O que<br>entregamos</th>
+            <th class="th-azul">4 - Melhoria<br>Contínua -<br>PDCA</th>
+            <th class="th-laranja">5 -<br>Protocolos<br>da unidade</th>
+            <th class="th-azul-claro">6 -<br>Indicadores<br>da unidade</th>
+            <th class="th-laranja">7 - APR -<br>Principais<br>riscos</th>
+            <th class="th-laranja">8 -<br>Gerenciament<br>o de riscos</th>
+            <th class="th-laranja">9 - ROPs</th>
+            <th class="th-obs">Obs.</th>
+          </tr>
+        </thead>
+        <tbody id="tbodyChecklist">
+          <!-- Renderizado dinamicamente via JavaScript -->
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- MODAL: ENVIAR PENDÊNCIAS AOS GESTORES -->
+  <div class="modal-backdrop" id="modalGestores">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>📩 Relatório de Itens Faltantes para Envio aos Gestores</h3>
+        <button class="modal-close" onclick="fecharModal('modalGestores')">&times;</button>
+      </div>
+      <div class="modal-body" id="bodyModalGestores"></div>
+      <div class="modal-footer">
+        <button class="btn" onclick="exportarPendenciasCSV()">📊 Exportar CSV (Excel)</button>
+        <button class="btn btn-primary" onclick="copiarTodasPendencias()">📋 Copiar Todas as Pendências</button>
+        <button class="btn" onclick="fecharModal('modalGestores')">Fechar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: HISTÓRICO MENSAL -->
+  <div class="modal-backdrop" id="modalHistorico">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>📅 Histórico de Auditorias Mensais Salvas</h3>
+        <button class="modal-close" onclick="fecharModal('modalHistorico')">&times;</button>
+      </div>
+      <div class="modal-body" id="bodyModalHistorico"></div>
+      <div class="modal-footer">
+        <button class="btn" onclick="fecharModal('modalHistorico')">Fechar</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toastMsg">Salvo com sucesso!</div>
+
+  <script>
+    const STORAGE_KEY = "HESAP_GESTAO_VISTA_AUDITORIAS_V1";
+
+    const COLUNAS_ITENS = [
+      { key: "est", shortLabel: "Est. / Legenda", pillClass: "bg-pill-est", label: "Est. / Legenda", criterio: "Grade 3x3 (9 folhas A4 paisagem coloridas), placas 1 a 9 nas cores dos pilares e Legenda fixada" },
+      { key: "f1",  shortLabel: "1 - Plan. Estratégico", pillClass: "bg-pill-azul", label: "1 - Planejamento Estratégico (BSC)", criterio: "BSC contornado em laranja e entregas preenchidas (semestral)" },
+      { key: "f2",  shortLabel: "2 - ANS Recebemos", pillClass: "bg-pill-verde", label: "2 - ANS – O que recebemos", criterio: "ANS Recebemos acordados (anual)" },
+      { key: "f3",  shortLabel: "3 - ANS Entregamos", pillClass: "bg-pill-verde", label: "3 - ANS – O que entregamos", criterio: "ANS Entregamos acordados (anual)" },
+      { key: "f4",  shortLabel: "4 - Melhoria PDCA", pillClass: "bg-pill-azul", label: "4 - Melhoria Contínua - PDCA", criterio: "PDCA atualizado (mensal; obrigatório se indicador ficar 2 meses seguidos no vermelho)" },
+      { key: "f5",  shortLabel: "5 - Protocolos", pillClass: "bg-pill-laranja", label: "5 - Protocolos da unidade", criterio: "Protocolos com Código Interact, título e versão" },
+      { key: "f6",  shortLabel: "6 - Indicadores", pillClass: "bg-pill-azul-claro", label: "6 - Indicadores da unidade", criterio: "Indicadores OneDrive sem preenchimento manual (troca mensal após dia 20)" },
+      { key: "f7",  shortLabel: "7 - APR Riscos", pillClass: "bg-pill-laranja", label: "7 - APR - Principais riscos", criterio: "APR com P, I, Nível (PxI), controle e ação" },
+      { key: "f8",  shortLabel: "8 - Ger. de Riscos", pillClass: "bg-pill-laranja", label: "8 - Gerenciamento de riscos", criterio: "Gestão de Riscos OneDrive com QR Code visível (troca mensal após dia 20)" },
+      { key: "f9",  shortLabel: "9 - ROPs", pillClass: "bg-pill-laranja", label: "9 - ROPs", criterio: "ROPs compatível com perfil (Adm. ou Assistencial)" }
+    ];
+
+    const ESTRUTURA_HESAP = [
+      {
+        andar: "8º ANDAR",
+        setores: [
+          { id: "cc", nome: "Centro Cirúrgico", ramal: "6838, 6839, 6841, 6842, 6843" }
+        ]
+      },
+      {
+        andar: "7º ANDAR",
+        setores: [
+          { id: "scih", nome: "SCIH (Coordenação / Enfermeiras)", ramal: "6730, 6731" },
+          { id: "uti_adulto", nome: "UTI Adulto I e 2", ramal: "6733, 6734" }
+        ]
+      },
+      {
+        andar: "6º ANDAR",
+        setores: [
+          { id: "cpn", nome: "Centro de Parto Normal", ramal: "6626, 6628" },
+          { id: "fisio", nome: "Fisioterapia", ramal: "6316" },
+          { id: "uti_neo", nome: "UTI Neonatal - Berçário", ramal: "6624, 6625" }
+        ]
+      },
+      {
+        andar: "5º ANDAR",
+        setores: [
+          { id: "ps_gineco", nome: "Pronto Socorro Ginecologia", ramal: "6028, 6520, 6522" },
+          { id: "serv_social", nome: "Serviço Social", ramal: "6021, 6022, 6023" }
+        ]
+      },
+      {
+        andar: "4º ANDAR",
+        setores: [
+          { id: "aloj_conj", nome: "Alojamento Conjunto", ramal: "6417, 6418" }
+        ]
+      },
+      {
+        andar: "3º ANDAR",
+        setores: [
+          { id: "clin_med", nome: "Clínica Médica", ramal: "6314, 6315" }
+        ]
+      },
+      {
+        andar: "2º ANDAR",
+        setores: [
+          { id: "clin_ortop", nome: "Clínica Cirúrgica Ortopédica", ramal: "6209, 6211" }
+        ]
+      },
+      {
+        andar: "1º ANDAR",
+        setores: [
+          { id: "clin_med_cir", nome: "Clínica Médica e Cirúrgica", ramal: "6101, 6102" }
+        ]
+      },
+      {
+        andar: "PI (PAVIMENTO INTERMEDIÁRIO)",
+        setores: [
+          { id: "banco_sangue", nome: "Banco de Sangue", ramal: "6086, 6087" },
+          { id: "faturamento", nome: "Faturamento", ramal: "6082, 6083, 6084, 6085" },
+          { id: "informatica", nome: "Informática", ramal: "6060, 6061" },
+          { id: "same", nome: "SAME", ramal: "6066, 6067, 6228" },
+          { id: "ouvidoria", nome: "Ouvidoria", ramal: "6013, 6014, 6222, 6313" }
+        ]
+      },
+      {
+        andar: "TÉRREO",
+        setores: [
+          { id: "ambulatorio", nome: "Ambulatório", ramal: "6012, 6015, 6244" },
+          { id: "nir", nome: "Central de Vagas / NIR", ramal: "6043, 6105" },
+          { id: "pronto_socorro", nome: "Pronto Socorro", ramal: "6020, 6025, 6026, 6030" },
+          { id: "recepcao", nome: "Recepção", ramal: "6002, 6037, 6038, 6040" },
+          { id: "rh", nome: "Recursos Humanos", ramal: "6068, 6069, 6070, 6071" },
+          { id: "sadt", nome: "SADT", ramal: "6001, 6003, 6004, 6005" },
+          { id: "sesmt", nome: "SESMT / Segurança do Trabalho", ramal: "6054, 6239, 6259, 6260, 6282" }
+        ]
+      },
+      {
+        andar: "1º SUBSOLO",
+        setores: [
+          { id: "malote", nome: "Entrada de Funcionários - Malote", ramal: "6918" },
+          { id: "higienizacao", nome: "Higienização", ramal: "6920, 6922, 6934" },
+          { id: "manutencao", nome: "Manutenção", ramal: "6900, 6911, 6912, 6940, 6998" },
+          { id: "saa", nome: "Serviço de Apoio Administrativo (SAA)", ramal: "6907, 6908" },
+          { id: "snd", nome: "Serviço de Nutrição e Dietética (SND)", ramal: "6010, 6180, 6258, 6901" }
+        ]
+      },
+      {
+        andar: "2º SUBSOLO",
+        setores: [
+          { id: "cme", nome: "CME", ramal: "6927, 6928, 6929" },
+          { id: "eng_clinica", nome: "Engenharia Clínica", ramal: "6914, 6919, 6957" },
+          { id: "farmacia", nome: "Farmácia", ramal: "6154, 6216, 6227, 6924" },
+          { id: "financas", nome: "Finanças / Recepção Lógica", ramal: "6080" },
+          { id: "rouparia", nome: "Rouparia Central", ramal: "6933" },
+          { id: "contratos", nome: "Contratos / Suprimentos (Coord. / Geral)", ramal: "6080, 6106, 6230, 6932" }
+        ]
+      }
+    ];
+
+    let bancoDados = {};
+    let competenciaAtual = getCompetenciaPadrao();
+    let deferredPrompt = null;
+
+    // Registro do Service Worker (PWA Offline)
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+
+    // Botão nativo de instalação no Android/Chrome/Edge
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      const btnInstalar = document.getElementById("btnInstalarApp");
+      if (btnInstalar) btnInstalar.style.display = "inline-flex";
+    });
+
+    async function instalarPWA() {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      const { outcome } = await deferredPrompt.userChoice;
+      if (outcome === "accepted") {
+        document.getElementById("btnInstalarApp").style.display = "none";
+      }
+      deferredPrompt = null;
+    }
+
+    function getCompetenciaPadrao() {
+      const hoje = new Date();
+      const ano = hoje.getFullYear();
+      const mes = String(hoje.getMonth() + 1).padStart(2, "0");
+      return `${ano}-${mes}`;
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function carregarBancoLocal() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        bancoDados = raw ? JSON.parse(raw) : {};
+      } catch (e) {
+        bancoDados = {};
+      }
+    }
+
+    function persistirBancoLocal() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(bancoDados));
+    }
+
+    function getRegistroMes(comp) {
+      if (!bancoDados[comp]) {
+        bancoDados[comp] = {
+          competencia: comp,
+          dataRonda: "",
+          responsavel: "",
+          atualizadoEm: new Date().toISOString(),
+          setores: {}
+        };
+      }
+      return bancoDados[comp];
+    }
+
+    function getDadosSetor(comp, setorId) {
+      const reg = getRegistroMes(comp);
+      if (!reg.setores[setorId]) {
+        reg.setores[setorId] = {
+          status: {},
+          notas: {},
+          obs: ""
+        };
+      }
+      return reg.setores[setorId];
+    }
+
+    function popularFiltroAndares() {
+      const select = document.getElementById("filtroAndar");
+      ESTRUTURA_HESAP.forEach(grupo => {
+        const opt = document.createElement("option");
+        opt.value = grupo.andar;
+        opt.textContent = grupo.andar;
+        select.appendChild(opt);
+      });
+    }
+
+    function renderizarTabela() {
+      const tbody = document.getElementById("tbodyChecklist");
+      const reg = getRegistroMes(competenciaAtual);
+
+      document.getElementById("inputCompetencia").value = competenciaAtual;
+      document.getElementById("badgeCompetencia").textContent = `Competência: ${formatarCompetenciaBR(competenciaAtual)}`;
+      document.getElementById("inputDataRonda").value = reg.dataRonda || "";
+      document.getElementById("inputResponsavel").value = reg.responsavel || "";
+
+      let html = "";
+
+      ESTRUTURA_HESAP.forEach(grupo => {
+        html += `
+          <tr class="floor-row" data-andar="${escapeHtml(grupo.andar)}">
+            <td colspan="13">${escapeHtml(grupo.andar)}</td>
+          </tr>
+        `;
+
+        grupo.setores.forEach(setor => {
+          const dados = getDadosSetor(competenciaAtual, setor.id);
+
+          let celulasItens = "";
+          COLUNAS_ITENS.forEach(col => {
+            const st = dados.status[col.key] || "";
+            const nota = dados.notas[col.key] || "";
+            const tdClass = st === "ok" ? "state-ok" : st === "miss" ? "state-miss" : "";
+            const sqClass = st === "ok" ? "sq-ok" : st === "miss" ? "sq-miss" : "";
+            const sqSymbol = st === "ok" ? "✓" : st === "miss" ? "✕" : "";
+
+            celulasItens += `
+              <td class="td-check ${tdClass}" id="cell_${setor.id}_${col.key}">
+                <span class="mobile-item-label ${col.pillClass}">${escapeHtml(col.shortLabel)}</span>
+                <div class="check-control-wrap">
+                  <div class="screen-toggle-group">
+                    <button type="button"
+                      class="state-btn btn-ok ${st === "ok" ? "active" : ""}"
+                      title="Tem / Conforme (✓)"
+                      onclick="alternarEstado('${setor.id}', '${col.key}', 'ok')">✓</button>
+                    <button type="button"
+                      class="state-btn btn-miss ${st === "miss" ? "active" : ""}"
+                      title="Não tem / Faltando (✕)"
+                      onclick="alternarEstado('${setor.id}', '${col.key}', 'miss')">✕</button>
+                  </div>
+                  <span class="print-square ${sqClass}" id="sq_${setor.id}_${col.key}">${sqSymbol}</span>
+                  <input type="text"
+                    class="micro-note-input"
+                    maxlength="22"
+                    value="${escapeHtml(nota)}"
+                    placeholder="nota"
+                    title="Anotação curta (1 palavra)"
+                    oninput="atualizarMicroNota('${setor.id}', '${col.key}', this.value)" />
+                </div>
+              </td>
+            `;
+          });
+
+          html += `
+            <tr class="sector-row" data-andar="${escapeHtml(grupo.andar)}" data-setor-id="${setor.id}" data-search="${escapeHtml((setor.nome + " " + setor.ramal).toLowerCase())}">
+              <td class="td-setor">
+                <div class="sector-cell-flex">
+                  <span>${escapeHtml(setor.nome)}</span>
+                  <button type="button" class="btn-quick-ok" title="Marcar todos os 10 itens como Conforme (✓)" onclick="marcarSetorCompleto('${setor.id}')">✓ Tudo</button>
+                </div>
+              </td>
+              <td class="td-ramal">${escapeHtml(setor.ramal)}</td>
+              ${celulasItens}
+              <td class="td-obs">
+                <input type="text"
+                  class="obs-input"
+                  value="${escapeHtml(dados.obs)}"
+                  placeholder="Observação geral do setor..."
+                  oninput="atualizarObsSetor('${setor.id}', this.value)" />
+              </td>
+            </tr>
+          `;
+        });
+      });
+
+      tbody.innerHTML = html;
+      atualizarKPIs();
+      aplicarFiltros();
+    }
+
+    function alternarEstado(setorId, colKey, novoEstado) {
+      const dados = getDadosSetor(competenciaAtual, setorId);
+      const atual = dados.status[colKey] || "";
+      const final = atual === novoEstado ? "" : novoEstado;
+      dados.status[colKey] = final;
+
+      const td = document.getElementById(`cell_${setorId}_${colKey}`);
+      const sq = document.getElementById(`sq_${setorId}_${colKey}`);
+      const btnOk = td.querySelector(".btn-ok");
+      const btnMiss = td.querySelector(".btn-miss");
+
+      td.classList.remove("state-ok", "state-miss");
+      sq.classList.remove("sq-ok", "sq-miss");
+      btnOk.classList.remove("active");
+      btnMiss.classList.remove("active");
+      sq.textContent = "";
+
+      if (final === "ok") {
+        td.classList.add("state-ok");
+        sq.classList.add("sq-ok");
+        btnOk.classList.add("active");
+        sq.textContent = "✓";
+      } else if (final === "miss") {
+        td.classList.add("state-miss");
+        sq.classList.add("sq-miss");
+        btnMiss.classList.add("active");
+        sq.textContent = "✕";
+      }
+
+      getRegistroMes(competenciaAtual).atualizadoEm = new Date().toISOString();
+      persistirBancoLocal();
+      atualizarKPIs();
+    }
+
+    function marcarSetorCompleto(setorId) {
+      const dados = getDadosSetor(competenciaAtual, setorId);
+      COLUNAS_ITENS.forEach(col => {
+        dados.status[col.key] = "ok";
+      });
+      getRegistroMes(competenciaAtual).atualizadoEm = new Date().toISOString();
+      persistirBancoLocal();
+      renderizarTabela();
+      mostrarToast("Todos os 10 itens do setor marcados como ✓");
+    }
+
+    function atualizarMicroNota(setorId, colKey, valor) {
+      const dados = getDadosSetor(competenciaAtual, setorId);
+      dados.notas[colKey] = valor;
+      getRegistroMes(competenciaAtual).atualizadoEm = new Date().toISOString();
+      persistirBancoLocal();
+    }
+
+    function atualizarObsSetor(setorId, valor) {
+      const dados = getDadosSetor(competenciaAtual, setorId);
+      dados.obs = valor;
+      getRegistroMes(competenciaAtual).atualizadoEm = new Date().toISOString();
+      persistirBancoLocal();
+    }
+
+    function salvarCabecalho() {
+      const reg = getRegistroMes(competenciaAtual);
+      reg.dataRonda = document.getElementById("inputDataRonda").value;
+      reg.responsavel = document.getElementById("inputResponsavel").value;
+      reg.atualizadoEm = new Date().toISOString();
+      persistirBancoLocal();
+    }
+
+    function trocarCompetencia() {
+      const nova = document.getElementById("inputCompetencia").value;
+      if (!nova) return;
+      competenciaAtual = nova;
+      renderizarTabela();
+      mostrarToast(`Competência ${formatarCompetenciaBR(competenciaAtual)} carregada.`);
+    }
+
+    function salvarManualmente() {
+      salvarCabecalho();
+      persistirBancoLocal();
+      mostrarToast(`Auditoria de ${formatarCompetenciaBR(competenciaAtual)} salva com sucesso!`);
+    }
+
+    function atualizarKPIs() {
+      let totalSetores = 0;
+      let setoresAuditados = 0;
+      let totalOk = 0;
+      let totalMiss = 0;
+      let setoresComPendencia = 0;
+
+      ESTRUTURA_HESAP.forEach(grupo => {
+        grupo.setores.forEach(setor => {
+          totalSetores++;
+          const dados = getDadosSetor(competenciaAtual, setor.id);
+          let temAlgumaMarcacao = false;
+          let temPendencia = false;
+
+          COLUNAS_ITENS.forEach(col => {
+            const st = dados.status[col.key] || "";
+            if (st === "ok") {
+              totalOk++;
+              temAlgumaMarcacao = true;
+            } else if (st === "miss") {
+              totalMiss++;
+              temAlgumaMarcacao = true;
+              temPendencia = true;
+            }
+          });
+
+          if (temAlgumaMarcacao) setoresAuditados++;
+          if (temPendencia) setoresComPendencia++;
+        });
+      });
+
+      const totalAvaliados = totalOk + totalMiss;
+      const taxa = totalAvaliados > 0 ? Math.round((totalOk / totalAvaliados) * 100) : 0;
+
+      document.getElementById("kpiSetores").textContent = `${setoresAuditados} / ${totalSetores}`;
+      document.getElementById("kpiOk").textContent = totalOk;
+      document.getElementById("kpiMiss").textContent = totalMiss;
+      document.getElementById("kpiTaxa").textContent = `${taxa}%`;
+      document.getElementById("countPendenciasBtn").textContent = setoresComPendencia;
+    }
+
+    function aplicarFiltros() {
+      const andarFiltro = document.getElementById("filtroAndar").value;
+      const statusFiltro = document.getElementById("filtroStatus").value;
+      const termoBusca = document.getElementById("filtroBusca").value.trim().toLowerCase();
+
+      const floorRows = document.querySelectorAll("tr.floor-row");
+      const sectorRows = document.querySelectorAll("tr.sector-row");
+
+      const andaresVisiveis = new Set();
+
+      sectorRows.forEach(tr => {
+        const andar = tr.getAttribute("data-andar");
+        const setorId = tr.getAttribute("data-setor-id");
+        const searchData = tr.getAttribute("data-search");
+        const dados = getDadosSetor(competenciaAtual, setorId);
+
+        let qtdOk = 0;
+        let qtdMiss = 0;
+        COLUNAS_ITENS.forEach(col => {
+          const st = dados.status[col.key] || "";
+          if (st === "ok") qtdOk++;
+          if (st === "miss") qtdMiss++;
+        });
+
+        let passaAndar = andarFiltro === "TODOS" || andar === andarFiltro;
+        let passaBusca = !termoBusca || searchData.includes(termoBusca);
+        let passaStatus = true;
+
+        if (statusFiltro === "PENDENTES") {
+          passaStatus = qtdMiss > 0;
+        } else if (statusFiltro === "CONFORMES") {
+          passaStatus = qtdOk === COLUNAS_ITENS.length && qtdMiss === 0;
+        } else if (statusFiltro === "NAO_AUDITADOS") {
+          passaStatus = qtdOk === 0 && qtdMiss === 0;
+        }
+
+        if (passaAndar && passaBusca && passaStatus) {
+          tr.style.display = "";
+          andaresVisiveis.add(andar);
+        } else {
+          tr.style.display = "none";
+        }
+      });
+
+      floorRows.forEach(tr => {
+        const andar = tr.getAttribute("data-andar");
+        tr.style.display = andaresVisiveis.has(andar) ? "" : "none";
+      });
+    }
+
+    function imprimirChecklist() {
+      const fAndar = document.getElementById("filtroAndar").value;
+      const fStatus = document.getElementById("filtroStatus").value;
+      const fBusca = document.getElementById("filtroBusca").value;
+
+      document.getElementById("filtroAndar").value = "TODOS";
+      document.getElementById("filtroStatus").value = "TODOS";
+      document.getElementById("filtroBusca").value = "";
+      aplicarFiltros();
+
+      window.print();
+
+      document.getElementById("filtroAndar").value = fAndar;
+      document.getElementById("filtroStatus").value = fStatus;
+      document.getElementById("filtroBusca").value = fBusca;
+      aplicarFiltros();
+    }
+
+    function limparPlanilhaAtual() {
+      if (!confirm(`Deseja limpar todas as marcações e anotações da competência ${formatarCompetenciaBR(competenciaAtual)}?`)) {
+        return;
+      }
+      bancoDados[competenciaAtual] = {
+        competencia: competenciaAtual,
+        dataRonda: "",
+        responsavel: "",
+        atualizadoEm: new Date().toISOString(),
+        setores: {}
+      };
+      persistirBancoLocal();
+      renderizarTabela();
+      mostrarToast("Planilha limpa!");
+    }
+
+    /* COMPARTILHAMENTO NATIVO MOBILE (WHATSAPP / E-MAIL) + DOWNLOAD JSON */
+    async function compartilharBackupMobile() {
+      salvarCabecalho();
+      const jsonStr = JSON.stringify(bancoDados, null, 2);
+      const nomeArquivo = `auditoria_gestao_vista_hesap_${competenciaAtual}.json`;
+      const arquivo = new File([jsonStr], nomeArquivo, { type: "application/json" });
+
+      if (navigator.canShare && navigator.canShare({ files: [arquivo] })) {
+        try {
+          await navigator.share({
+            files: [arquivo],
+            title: `Auditoria Gestão à Vista - ${formatarCompetenciaBR(competenciaAtual)}`,
+            text: `Backup da Ronda do Quadro de Gestão à Vista (HESAP) — Competência ${formatarCompetenciaBR(competenciaAtual)}.`
+          });
+          mostrarToast("Arquivo JSON compartilhado!");
+          return;
+        } catch (err) {
+          if (err.name === "AbortError") return; // Usuário fechou o menu de compartilhamento
+        }
+      }
+
+      // Fallback automático caso o navegador não suporte envio direto de arquivo
+      baixarArquivo(jsonStr, nomeArquivo, "application/json");
+      mostrarToast("JSON baixado! Anexe o arquivo no WhatsApp ou E-mail.");
+    }
+
+    function exportarBackupJSON() {
+      salvarCabecalho();
+      const jsonStr = JSON.stringify(bancoDados, null, 2);
+      baixarArquivo(jsonStr, `auditoria_gestao_vista_hesap_${competenciaAtual}.json`, "application/json");
+      mostrarToast("Backup JSON baixado!");
+    }
+
+    function importarBackupJSON(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const importado = JSON.parse(e.target.result);
+          bancoDados = { ...bancoDados, ...importado };
+          persistirBancoLocal();
+          renderizarTabela();
+          mostrarToast("Dados importados e mesclados com sucesso!");
+        } catch (err) {
+          alert("Arquivo JSON inválido.");
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = "";
+    }
+
+    /* GERADOR DE MENSAGENS PARA GESTORES */
+    function gerarListaPendencias() {
+      const reg = getRegistroMes(competenciaAtual);
+      const dataTexto = reg.dataRonda ? reg.dataRonda : formatarCompetenciaBR(competenciaAtual);
+      const lista = [];
+
+      ESTRUTURA_HESAP.forEach(grupo => {
+        grupo.setores.forEach(setor => {
+          const dados = getDadosSetor(competenciaAtual, setor.id);
+          const faltantes = [];
+
+          COLUNAS_ITENS.forEach(col => {
+            if (dados.status[col.key] === "miss") {
+              const nota = (dados.notas[col.key] || "").trim();
+              faltantes.push({
+                item: col.label,
+                nota: nota,
+                criterio: col.criterio
+              });
+            }
+          });
+
+          if (faltantes.length > 0) {
+            const linhasItens = faltantes.map(f => {
+              const tagNota = f.nota ? ` [Obs: ${f.nota}]` : "";
+              return `• ${f.item}${tagNota} — (${f.criterio})`;
+            }).join("\n");
+
+            const obsGeral = (dados.obs || "").trim()
+              ? `\nObservação da Ronda: ${dados.obs.trim()}`
+              : "";
+
+            const mensagem =
+`Olá! Segue o retorno da Ronda do Quadro de Gestão à Vista (HESAP) realizada em ${dataTexto}:
+
+Setor: ${setor.nome} (${grupo.andar} | Ramal: ${setor.ramal})
+Itens pendentes / ausentes identificados no quadro:
+${linhasItens}${obsGeral}
+
+Por gentileza, providenciar a atualização/regularização conforme os critérios da Qualidade. Qualquer dúvida, estamos à disposição!`;
+
+            lista.push({
+              andar: grupo.andar,
+              setor: setor.nome,
+              ramal: setor.ramal,
+              faltantes,
+              obs: (dados.obs || "").trim(),
+              mensagem
+            });
+          }
+        });
+      });
+
+      return lista;
+    }
+
+    function abrirModalGestores() {
+      const body = document.getElementById("bodyModalGestores");
+      const pendencias = gerarListaPendencias();
+
+      if (pendencias.length === 0) {
+        body.innerHTML = `<p style="padding:16px; text-align:center; color:#475569;">Nenhum item marcado como <strong>Não tem (✕)</strong> nesta competência.</p>`;
+      } else {
+        body.innerHTML = pendencias.map((p, idx) => `
+          <div class="manager-card">
+            <div class="manager-card-header">
+              <span class="manager-card-title">${escapeHtml(p.setor)} — ${escapeHtml(p.andar)} (${p.faltantes.length} pendência${p.faltantes.length > 1 ? "s" : ""})</span>
+              <button class="btn btn-primary" onclick="copiarTextoElemento('msg_gestor_${idx}')">📋 Copiar Mensagem</button>
+            </div>
+            <textarea class="manager-msg-preview" id="msg_gestor_${idx}">${escapeHtml(p.mensagem)}</textarea>
+          </div>
+        `).join("");
+      }
+
+      document.getElementById("modalGestores").classList.add("open");
+    }
+
+    function copiarTextoElemento(elId) {
+      const el = document.getElementById(elId);
+      el.select();
+      navigator.clipboard.writeText(el.value);
+      mostrarToast("Mensagem copiada para a área de transferência!");
+    }
+
+    function copiarTodasPendencias() {
+      const pendencias = gerarListaPendencias();
+      if (pendencias.length === 0) return;
+      const consolidado = pendencias.map(p => p.mensagem).join("\n\n--------------------------------------------------\n\n");
+      navigator.clipboard.writeText(consolidado);
+      mostrarToast("Todas as mensagens foram copiadas!");
+    }
+
+    function exportarPendenciasCSV() {
+      const pendencias = gerarListaPendencias();
+      if (pendencias.length === 0) {
+        mostrarToast("Não há pendências para exportar.");
+        return;
+      }
+
+      let csv = "\uFEFFCompetencia;Pavimento;Setor;Ramal;Item Faltante;Nota Curta;Criterio;Observacao Geral\n";
+      pendencias.forEach(p => {
+        p.faltantes.forEach(f => {
+          const linha = [
+            competenciaAtual,
+            p.andar,
+            p.setor,
+            p.ramal,
+            f.item,
+            f.nota,
+            f.criterio,
+            p.obs
+          ].map(v => `"${String(v || "").replace(/"/g, '""')}"`).join(";");
+          csv += linha + "\n";
+        });
+      });
+
+      baixarArquivo(csv, `pendencias_gestao_vista_${competenciaAtual}.csv`, "text/csv;charset=utf-8;");
+    }
+
+    /* HISTÓRICO MENSAL */
+    function abrirModalHistorico() {
+      const body = document.getElementById("bodyModalHistorico");
+      const chaves = Object.keys(bancoDados).sort().reverse();
+
+      if (chaves.length === 0) {
+        body.innerHTML = `<p style="padding:16px; text-align:center; color:#475569;">Nenhuma auditoria salva ainda.</p>`;
+      } else {
+        let rows = chaves.map(comp => {
+          const reg = bancoDados[comp];
+          let ok = 0, miss = 0;
+          Object.values(reg.setores || {}).forEach(s => {
+            Object.values(s.status || {}).forEach(st => {
+              if (st === "ok") ok++;
+              if (st === "miss") miss++;
+            });
+          });
+          const total = ok + miss;
+          const taxa = total > 0 ? Math.round((ok / total) * 100) + "%" : "—";
+
+          return `
+            <tr>
+              <td><strong>${formatarCompetenciaBR(comp)}</strong></td>
+              <td>${escapeHtml(reg.dataRonda || "—")}</td>
+              <td>${escapeHtml(reg.responsavel || "—")}</td>
+              <td style="color:#15803D; font-weight:700;">${ok}</td>
+              <td style="color:#B91C1C; font-weight:700;">${miss}</td>
+              <td><strong>${taxa}</strong></td>
+              <td>
+                <button class="btn btn-primary" onclick="carregarCompetenciaHistorico('${comp}')">Abrir</button>
+                <button class="btn btn-danger-outline" onclick="excluirCompetenciaHistorico('${comp}')">Excluir</button>
+              </td>
+            </tr>
+          `;
+        }).join("");
+
+        body.innerHTML = `
+          <div style="overflow-x:auto;">
+            <table class="history-table">
+              <thead>
+                <tr>
+                  <th>Competência</th>
+                  <th>Data da Ronda</th>
+                  <th>Responsável</th>
+                  <th>Conformes (✓)</th>
+                  <th>Faltantes (✕)</th>
+                  <th>Conformidade</th>
+                  <th>Ações</th>
+                </tr>
+              </thead>
+              <tbody>${rows}</tbody>
+            </table>
+          </div>
+        `;
+      }
+
+      document.getElementById("modalHistorico").classList.add("open");
+    }
+
+    function carregarCompetenciaHistorico(comp) {
+      competenciaAtual = comp;
+      renderizarTabela();
+      fecharModal("modalHistorico");
+      mostrarToast(`Competência ${formatarCompetenciaBR(comp)} carregada.`);
+    }
+
+    function excluirCompetenciaHistorico(comp) {
+      if (!confirm(`Excluir permanentemente os dados salvos de ${formatarCompetenciaBR(comp)}?`)) return;
+      delete bancoDados[comp];
+      persistirBancoLocal();
+      abrirModalHistorico();
+      if (comp === competenciaAtual) renderizarTabela();
+    }
+
+    function baixarArquivo(conteudo, nomeArquivo, mimeType) {
+      const blob = new Blob([conteudo], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = nomeArquivo;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function fecharModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    function formatarCompetenciaBR(comp) {
+      const [ano, mes] = comp.split("-");
+      const meses = ["Jan", "Fev", "Mar", "Abr", "Mai", "Jun", "Jul", "Ago", "Set", "Out", "Nov", "Dez"];
+      const idx = parseInt(mes, 10) - 1;
+      return `${meses[idx] || mes}/${ano}`;
+    }
+
+    function mostrarToast(texto) {
+      const toast = document.getElementById("toastMsg");
+      toast.textContent = texto;
+      toast.classList.add("show");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => toast.classList.remove("show"), 2600);
+    }
+
+    // Inicialização
+    carregarBancoLocal();
+    popularFiltroAndares();
+    renderizarTabela();
+  </script>
+</body>
+</html>
